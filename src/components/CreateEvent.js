@@ -52,6 +52,10 @@ export function renderCreateEventForm() {
   const endPct = (form.endMinutes / 1440) * 100;
 
   const isTitleEmpty = !form.title || !form.title.trim();
+  const hasSelected = form.dateMode === 'dates'
+    ? (form.selectedDates && form.selectedDates.length > 0)
+    : (form.selectedDays && form.selectedDays.length > 0);
+  const isDisabled = isTitleEmpty || !hasSelected;
 
   return `
     <div class="max-w-md mx-auto bg-[#1E1E1E] border-[3px] border-black rounded-xl p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] space-y-6 text-white">
@@ -286,7 +290,7 @@ export function renderCreateEventForm() {
         <button 
           id="btn-create-event"
           type="button"
-          ${isTitleEmpty ? 'disabled' : ''}
+          ${isDisabled ? 'disabled' : ''}
           class="px-8 py-3 bg-[#F79E00] hover:bg-[#FFB833] text-black font-black text-sm rounded border-[3px] border-black shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#000] transition-all cursor-pointer tracking-wider uppercase disabled:opacity-30 disabled:cursor-not-allowed disabled:pointer-events-none"
         >
           Create Event

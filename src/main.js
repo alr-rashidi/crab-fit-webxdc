@@ -362,7 +362,10 @@ function attachEventListeners() {
       state.createForm.title = val;
       const btn = document.getElementById('btn-create-event');
       if (btn) {
-        if (!val.trim()) {
+        const hasSelected = state.createForm.dateMode === 'dates'
+          ? (state.createForm.selectedDates && state.createForm.selectedDates.length > 0)
+          : (state.createForm.selectedDays && state.createForm.selectedDays.length > 0);
+        if (!val.trim() || !hasSelected) {
           btn.setAttribute('disabled', 'true');
         } else {
           btn.removeAttribute('disabled');
@@ -438,9 +441,7 @@ function attachEventListeners() {
       if (!dateStr) return;
       const idx = state.createForm.selectedDates.indexOf(dateStr);
       if (idx > -1) {
-        if (state.createForm.selectedDates.length > 1) {
-          state.createForm.selectedDates.splice(idx, 1);
-        }
+        state.createForm.selectedDates.splice(idx, 1);
       } else {
         state.createForm.selectedDates.push(dateStr);
       }
@@ -455,9 +456,7 @@ function attachEventListeners() {
       if (!day) return;
       const idx = state.createForm.selectedDays.indexOf(day);
       if (idx > -1) {
-        if (state.createForm.selectedDays.length > 1) {
-          state.createForm.selectedDays.splice(idx, 1);
-        }
+        state.createForm.selectedDays.splice(idx, 1);
       } else {
         state.createForm.selectedDays.push(day);
       }
@@ -486,6 +485,9 @@ function attachEventListeners() {
       }
 
       const datesToUse = state.createForm.dateMode === 'dates' ? [...state.createForm.selectedDates] : [...state.createForm.selectedDays];
+      if (datesToUse.length === 0) {
+        return; // at least one date/day required
+      }
 
       const newEvent = {
         id: `crab_${Date.now()}`,

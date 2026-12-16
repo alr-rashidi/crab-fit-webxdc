@@ -19,10 +19,10 @@ export const state = {
   createForm: {
     title: '',
     dateMode: 'dates', // 'dates' | 'days'
-    selectedDates: ['2026-09-17', '2026-09-18', '2026-09-19'],
-    selectedDays: ['Mon', 'Wed', 'Sat'],
-    currentYear: 2026,
-    currentMonth: 8, // September (0-indexed)
+    selectedDates: [],
+    selectedDays: [],
+    currentYear: new Date().getFullYear(),
+    currentMonth: new Date().getMonth(),
     startMinutes: 540, // 9:00 AM
     endMinutes: 1020, // 5:00 PM
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Tehran',
