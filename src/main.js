@@ -26,16 +26,16 @@ function renderModal() {
 
     return `
       <div class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50 animate-modal-backdrop">
-        <div class="bg-[#1E1E1E] border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-white animate-modal-content">
-          <h4 class="text-base font-black text-white">Set as Final Event Time?</h4>
-          <p class="text-xs text-zinc-300 leading-relaxed font-bold">
-            Are you sure you want to select <strong class="text-[#F79E00]">${confirmSlot ? `${confirmSlot.displayDate} @ ${confirmSlot.displayTime}` : ''}</strong> as the final meeting time?
+        <div class="bg-surface border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-fg animate-modal-content">
+          <h4 class="text-base font-black text-fg">Set as Final Event Time?</h4>
+          <p class="text-xs text-fg-muted leading-relaxed font-bold">
+            Are you sure you want to select <strong class="text-accent">${confirmSlot ? `${confirmSlot.displayDate} @ ${confirmSlot.displayTime}` : ''}</strong> as the final meeting time?
           </p>
           <div class="space-y-2 pt-2">
-            <button id="btn-confirm-pick-final" type="button" class="w-full py-2.5 bg-[#F79E00] hover:bg-[#FFB833] text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-confirm-pick-final" type="button" class="w-full py-2.5 bg-accent hover:bg-accent-hover text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
               Yes, Set Final Time
             </button>
-            <button id="btn-cancel-pick-final" type="button" class="w-full py-2 bg-[#2D2D2D] hover:bg-[#3D3D3D] text-white border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-cancel-pick-final" type="button" class="w-full py-2 bg-surface-2 hover:bg-surface-3 text-fg border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
               Cancel
             </button>
           </div>
@@ -48,21 +48,21 @@ function renderModal() {
     const evtToDel = state.events.find((e) => e.id === state.pendingDeleteEventId);
     return `
       <div class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50 animate-modal-backdrop">
-        <div class="bg-[#1E1E1E] border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-white animate-modal-content">
+        <div class="bg-surface border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-fg animate-modal-content">
           <div>
-            <h4 class="text-base font-black text-white">Delete Event?</h4>
-            <p class="text-xs text-[#FF5E5B] font-black mt-1">${evtToDel ? evtToDel.title : 'Event'}</p>
+            <h4 class="text-base font-black text-fg">Delete Event?</h4>
+            <p class="text-xs text-danger font-black mt-1">${evtToDel ? evtToDel.title : 'Event'}</p>
           </div>
 
-          <p class="text-xs text-zinc-300 leading-relaxed font-bold">
+          <p class="text-xs text-fg-muted leading-relaxed font-bold">
             Are you sure you want to delete this event? This action cannot be undone and will permanently remove all availability data.
           </p>
 
           <div class="space-y-2 pt-2">
-            <button id="btn-confirm-delete-event" type="button" class="w-full py-2.5 bg-[#FF5E5B] hover:bg-[#FF8A88] text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-confirm-delete-event" type="button" class="w-full py-2.5 bg-danger hover:bg-danger-hover text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
               Delete Event
             </button>
-            <button id="btn-cancel-delete-event" type="button" class="w-full py-2 bg-[#2D2D2D] hover:bg-[#3D3D3D] text-white border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-cancel-delete-event" type="button" class="w-full py-2 bg-surface-2 hover:bg-surface-3 text-fg border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
               Cancel
             </button>
           </div>
@@ -74,23 +74,23 @@ function renderModal() {
   if (state.pendingNavigationAction) {
     return `
       <div class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50 animate-modal-backdrop">
-        <div class="bg-[#1E1E1E] border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-white animate-modal-content">
+        <div class="bg-surface border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-fg animate-modal-content">
           <div>
-            <h4 class="text-base font-black text-white">You haven't submitted yet!</h4>
+            <h4 class="text-base font-black text-fg">You haven't submitted yet!</h4>
           </div>
 
-          <p class="text-xs text-zinc-300 leading-relaxed font-bold">
+          <p class="text-xs text-fg-muted leading-relaxed font-bold">
             You modified your availability grid, but haven't sent the update to your chat group yet. Are you sure you want to leave without submitting?
           </p>
 
           <div class="space-y-2 pt-2">
-            <button id="btn-unsaved-submit" type="button" class="w-full py-2.5 bg-[#F79E00] hover:bg-[#FFB833] text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-unsaved-submit" type="button" class="w-full py-2.5 bg-accent hover:bg-accent-hover text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
               Submit & Continue →
             </button>
-            <button id="btn-unsaved-cancel" type="button" class="w-full py-2 bg-[#2D2D2D] hover:bg-[#3D3D3D] text-white border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-unsaved-cancel" type="button" class="w-full py-2 bg-surface-2 hover:bg-surface-3 text-fg border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
               Cancel & Stay Here
             </button>
-            <button id="btn-unsaved-discard" type="button" class="w-full py-2 bg-[#FF5E5B] hover:bg-[#FF8A88] text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-unsaved-discard" type="button" class="w-full py-2 bg-danger hover:bg-danger-hover text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
               Discard Changes & Leave
             </button>
           </div>
@@ -125,27 +125,27 @@ function renderModal() {
 
   return `
     <div class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50 animate-modal-backdrop">
-      <div class="bg-[#1E1E1E] border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-white animate-modal-content">
+      <div class="bg-surface border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-fg animate-modal-content">
         <div class="flex items-center justify-between border-b-2 border-black pb-2">
           <div>
-            <div class="text-[10px] font-black uppercase text-zinc-400">Slot Availability</div>
-            <h4 class="text-base font-black text-white">${slot.displayDate} @ ${slot.displayTime}</h4>
+            <div class="text-[10px] font-black uppercase text-fg-muted">Slot Availability</div>
+            <h4 class="text-base font-black text-fg">${slot.displayDate} @ ${slot.displayTime}</h4>
           </div>
-          <button id="btn-close-modal" class="text-zinc-400 hover:text-white font-black text-sm cursor-pointer">Close</button>
+          <button id="btn-close-modal" class="text-fg-muted hover:text-fg font-black text-sm cursor-pointer">Close</button>
         </div>
 
         <div class="space-y-3.5 text-xs">
           <div>
-            <span class="font-black text-white">Attending (${yesUsers.length}):</span>
-            <div class="text-zinc-300 font-bold mt-1">${yesUsers.join(', ') || 'None'}</div>
+            <span class="font-black text-fg">Attending (${yesUsers.length}):</span>
+            <div class="text-fg-muted font-bold mt-1">${yesUsers.join(', ') || 'None'}</div>
           </div>
           <div>
-            <span class="font-black text-[#38BDF8]">Maybe (${maybeUsers.length}):</span>
-            <div class="text-zinc-300 font-bold mt-1">${maybeUsers.join(', ') || 'None'}</div>
+            <span class="font-black text-info">Maybe (${maybeUsers.length}):</span>
+            <div class="text-fg-muted font-bold mt-1">${maybeUsers.join(', ') || 'None'}</div>
           </div>
           <div>
-            <span class="font-black text-zinc-400">Unavailable (${noUsers.length}):</span>
-            <div class="text-zinc-300 font-bold mt-1">${noUsers.join(', ') || 'None'}</div>
+            <span class="font-black text-fg-muted">Unavailable (${noUsers.length}):</span>
+            <div class="text-fg-muted font-bold mt-1">${noUsers.join(', ') || 'None'}</div>
           </div>
         </div>
 
@@ -153,13 +153,13 @@ function renderModal() {
           <button 
             data-pick-final="${slot.id}"
             type="button"
-            class="btn-pick-final w-full py-2.5 bg-[#F79E00] hover:bg-[#FFB833] text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer"
+            class="btn-pick-final w-full py-2.5 bg-accent hover:bg-accent-hover text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer"
           >
             Pick as Final Event Time
           </button>
         ` : ''}
 
-        <button id="btn-close-modal-bottom" class="w-full py-2 bg-[#2D2D2D] hover:bg-[#3D3D3D] text-white border-2 border-black font-black rounded-none text-xs cursor-pointer shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000]">
+        <button id="btn-close-modal-bottom" class="w-full py-2 bg-surface-2 hover:bg-surface-3 text-fg border-2 border-black font-black rounded-none text-xs cursor-pointer shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000]">
           Close
         </button>
       </div>

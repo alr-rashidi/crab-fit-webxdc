@@ -3,13 +3,13 @@ import { state } from './state.js';
 // Helper Functions
 export function updateCellDOM(cell, slotState) {
   if (!cell) return;
-  cell.classList.remove('bg-white', 'bg-[#101214]', 'bg-[#2D2D2D]', 'bg-[#F79E00]', 'bg-[#38BDF8]', 'text-black', 'font-black');
+  cell.classList.remove('bg-surface-2', 'bg-accent', 'bg-info', 'text-black', 'font-black');
   if (slotState === 'yes') {
-    cell.classList.add('bg-[#F79E00]', 'text-black', 'font-black');
+    cell.classList.add('bg-accent', 'text-black', 'font-black');
   } else if (slotState === 'maybe') {
-    cell.classList.add('bg-[#38BDF8]', 'text-black', 'font-black');
+    cell.classList.add('bg-info', 'text-black', 'font-black');
   } else {
-    cell.classList.add('bg-[#2D2D2D]');
+    cell.classList.add('bg-surface-2');
   }
 }
 
