@@ -158,18 +158,13 @@ export function renderCreateEventForm() {
                             ? isSelected
                               ? 'bg-accent text-black font-black'
                               : isToday
-                              ? 'bg-accent/25 text-fg font-black ring-2 ring-inset ring-border'
+                              ? 'text-fg font-black'
                               : 'text-fg hover:bg-surface-2 bg-surface'
                             : isSelected
                             ? 'bg-accent/55 text-black'
                             : 'text-fg-muted hover:bg-surface-2 bg-surface/50'
                         }">
-                        <span class="leading-none">${cell.dayNum}</span>
-                        ${isToday ? `
-                          <span class="text-[8px] font-black uppercase tracking-tighter leading-none mt-0.5 text-accent">
-                            Today
-                          </span>
-                        ` : ''}
+                        <span class="leading-none ${isToday ? `inline-flex items-center justify-center w-7 h-7 rounded-full ring-1 ${!isSelected ? "ring-white/50" : "ring-black/50"}` : ''}">${cell.dayNum}</span>
                       </div>
                     `;
                   }).join('')}
