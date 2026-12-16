@@ -164,7 +164,7 @@ export function renderCreateEventForm() {
                             ? 'bg-accent/55 text-black'
                             : 'text-fg-muted hover:bg-surface-2 bg-surface/50'
                         }">
-                        <span class="leading-none ${isToday ? `inline-flex items-center justify-center w-7 h-7 rounded-full ring-1 ${!isSelected ? "ring-white/50" : "ring-black/50"}` : ''}">${cell.dayNum}</span>
+                        <span class="leading-none ${isToday ? `inline-flex items-center justify-center w-7 h-7 rounded-full ring-1 ${!isSelected ? "ring-fg/50" : "ring-black/50"}` : ''}">${cell.dayNum}</span>
                       </div>
                     `;
                   }).join('')}
@@ -195,6 +195,7 @@ export function renderCreateEventForm() {
             <div class="grid grid-cols-7 gap-1.5 border-[3px] border-black rounded p-1.5 bg-surface shadow-[4px_4px_0px_0px_#000]">
               ${weekHeaders.map((day) => {
                 const isSelected = form.selectedDays.includes(day);
+                const isTodayDay = day === now.toLocaleDateString('en-US', { weekday: 'short' });
                 return `
                   <button 
                     data-day="${day}"
@@ -203,7 +204,7 @@ export function renderCreateEventForm() {
                       isSelected
                         ? 'bg-accent text-black'
                         : 'bg-surface-2 text-fg-muted hover:bg-surface-3'
-                    }">
+                    } ${isTodayDay ? 'underline decoration-2 decoration-current underline-offset-4' : ''}">
                     ${day}
                   </button>
                 `;
