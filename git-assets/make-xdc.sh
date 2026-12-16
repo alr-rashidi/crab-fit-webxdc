@@ -100,6 +100,10 @@ HELP_EOF
   esac
 done
 
+if [ "$FROM_DIST" = false ] && [ -f "dist/index.html" ]; then
+  FROM_DIST=true
+fi
+
 STAGE_DIR="temp/_stage_$$"
 SRC_DIR="$STAGE_DIR/src"
 DIST_DIR="$STAGE_DIR/dist"
