@@ -30,8 +30,12 @@ export function formatMinutesTo12H(mins) {
   const m = mins % 60;
   const normalizedHour = totalHours % 24;
   const ampm = normalizedHour >= 12 ? 'PM' : 'AM';
-  let h = normalizedHour % 12;
   const mStr = m === 0 ? '00' : String(m).padStart(2, '0');
+  if (normalizedHour === 0) {
+    return `00:${mStr} ${ampm}`;
+  }
+  let h = normalizedHour % 12;
+  if (h === 0) h = 12;
   return `${h}:${mStr} ${ampm}`;
 }
 
