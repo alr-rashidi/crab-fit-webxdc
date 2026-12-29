@@ -41,9 +41,23 @@ body {
   background-color: var(--color-bg);
   color: var(--color-fg);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
   user-select: none;
   -webkit-user-select: none;
   transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Accessibility minimums: small text is 14px and every button is at least 44px tall */
+.text-xs,
+.text-\[9px\],
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+button {
+  min-height: 44px;
 }
 
 /* Global smooth transitions for all interactive components */
