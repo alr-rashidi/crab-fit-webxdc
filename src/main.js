@@ -81,6 +81,7 @@ function renderModal() {
   }
 
   if (state.pendingNavigationAction) {
+    const hasName = !!state.identity.name.trim();
     return `
       <div class="fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50 animate-modal-backdrop">
         <div class="bg-surface border-[3px] border-black rounded-xl p-6 max-w-sm w-full space-y-4 shadow-[6px_6px_0px_0px_#000] text-fg animate-modal-content">
@@ -92,8 +93,10 @@ function renderModal() {
             You modified your availability grid, but haven't sent the update to your chat group yet. Are you sure you want to leave without submitting?
           </p>
 
+          ${hasName ? '' : '<p class="text-xs text-danger font-bold">Please enter your name on the event page before you submit.</p>'}
+
           <div class="space-y-2 pt-2">
-            <button id="btn-unsaved-submit" type="button" class="w-full py-2.5 bg-accent hover:bg-accent-hover text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
+            <button id="btn-unsaved-submit" type="button" ${hasName ? '' : 'disabled'} class="w-full py-2.5 bg-accent hover:bg-accent-hover text-black border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none">
               Submit & Continue →
             </button>
             <button id="btn-unsaved-cancel" type="button" class="w-full py-2 bg-surface-2 hover:bg-surface-3 text-fg border-2 border-black font-black text-xs rounded-none shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] transition-all cursor-pointer">
@@ -629,6 +632,11 @@ function attachEventListeners() {
   const btnUnsavedSubmit = document.getElementById('btn-unsaved-submit');
   if (btnUnsavedSubmit) {
     btnUnsavedSubmit.addEventListener('click', () => {
+      if (!state.identity.name.trim()) {
+        state.pendingNavigationAction = null;
+        render();
+        return;
+      }
       const activeEvt = getActiveEvent();
       if (activeEvt) {
         const eventAvail = state.availabilities[activeEvt.id] || {};
@@ -638,7 +646,7 @@ function attachEventListeners() {
           slots: {},
           updatedAt: Date.now()
         };
-        myAv.userName = state.identity.name || 'Crab Member';
+        myAv.userName = state.identity.name.trim();
         myAv.updatedAt = Date.now();
         eventAvail[state.identity.addr] = myAv;
         commitAvailability(activeEvt.id, myAv);
@@ -826,6 +834,11 @@ function attachEventListeners() {
         captureAvailabilityBaseline(activeEvt.id);
         state.identity.name = e.target.value;
         setWebXdcSelfName(state.identity.name);
+        const hasName = !!state.identity.name.trim();
+        const errorEl = document.getElementById('user-name-error');
+        if (errorEl) errorEl.classList.toggle('hidden', hasName);
+        const submitBtn = document.getElementById('btn-submit-availability');
+        if (submitBtn) submitBtn.disabled = !hasName;
       });
     }
 
@@ -833,13 +846,18 @@ function attachEventListeners() {
     const btnSubmitAvail = document.getElementById('btn-submit-availability');
     if (btnSubmitAvail) {
       btnSubmitAvail.addEventListener('click', () => {
+        if (!state.identity.name.trim()) {
+          const inputEl = document.getElementById('input-user-name');
+          if (inputEl) inputEl.focus();
+          return;
+        }
         const myAv = eventAvail[state.identity.addr] || {
           userAddr: state.identity.addr,
-          userName: state.identity.name,
+          userName: state.identity.name.trim(),
           slots: {},
           updatedAt: Date.now()
         };
-        myAv.userName = state.identity.name || 'Crab Member';
+        myAv.userName = state.identity.name.trim();
         myAv.updatedAt = Date.now();
         eventAvail[state.identity.addr] = myAv;
         commitAvailability(activeEvt.id, myAv);

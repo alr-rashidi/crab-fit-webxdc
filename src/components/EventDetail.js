@@ -117,6 +117,7 @@ export function renderYourAvailabilityTab(activeEvt, slots, userAvail) {
   const dates = Array.from(new Set(slots.map((s) => s.dateKey)));
   const times = Array.from(new Set(slots.map((s) => s.timeStr)));
   const userSlots = userAvail?.slots || {};
+  const hasName = !!state.identity.name.trim();
 
   return `
     <div class="bg-surface border-[3px] border-black rounded-xl p-5 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] space-y-5 text-fg">
@@ -230,23 +231,29 @@ export function renderYourAvailabilityTab(activeEvt, slots, userAvail) {
 
       <!-- User Name Input & Submit Button -->
       <div class="pt-3.5 border-t-2 border-black flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-2 w-full sm:w-auto min-w-0">
-          <label class="text-xs font-black text-fg whitespace-nowrap">Your Name:</label>
-          <input 
-            id="input-user-name"
-            type="text"
-            value="${state.identity.name}"
-            class="bg-surface-2 border-2 border-black rounded px-3 py-1.5 text-fg text-xs font-black focus:outline-none focus:ring-2 focus:ring-accent shadow-[2px_2px_0px_0px_#000] flex-1 min-w-0 sm:w-64 sm:flex-none"
-          />
+        <div class="w-full sm:w-auto min-w-0 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-black text-fg whitespace-nowrap">Your Name:</label>
+            <input 
+              id="input-user-name"
+              type="text"
+              value="${state.identity.name}"
+              required
+              aria-required="true"
+              class="bg-surface-2 border-2 border-black rounded px-3 py-1.5 text-fg text-xs font-black focus:outline-none focus:ring-2 focus:ring-accent shadow-[2px_2px_0px_0px_#000] flex-1 min-w-0 sm:w-64 sm:flex-none"
+            />
+          </div>
+          <p id="user-name-error" class="text-xs font-bold text-danger ${hasName ? 'hidden' : ''}">Please enter your name to submit.</p>
         </div>
         <button 
           id="btn-submit-availability"
           type="button"
+          ${hasName ? '' : 'disabled'}
           class="w-full sm:w-auto px-8 py-2.5 rounded border-[3px] border-black shadow-[3px_3px_0px_0px_#000] ${
             state.submitSuccessEventId === activeEvt.id 
               ? 'bg-success text-success-fg font-black shadow-[1.5px_1.5px_0px_0px_#000] translate-x-[1.5px] translate-y-[1.5px]' 
               : 'bg-accent hover:bg-accent-hover text-black active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-[1.5px_1.5px_0px_0px_#000] font-black'
-          } text-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+          } text-sm transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none"
         >
           <span>${state.submitSuccessEventId === activeEvt.id ? 'Submitted!' : 'Submit'}</span>
         </button>
