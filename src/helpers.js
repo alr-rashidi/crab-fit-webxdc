@@ -26,17 +26,12 @@ export function formatMinutesTo24H(mins) {
 }
 
 export function formatMinutesTo12H(mins) {
-  const totalHours = Math.floor(mins / 60);
-  const m = mins % 60;
-  const normalizedHour = totalHours % 24;
-  const ampm = normalizedHour >= 12 ? 'PM' : 'AM';
-  const mStr = m === 0 ? '00' : String(m).padStart(2, '0');
-  if (normalizedHour === 0) {
-    return `00:${mStr} ${ampm}`;
-  }
-  let h = normalizedHour % 12;
-  if (h === 0) h = 12;
-  return `${h}:${mStr} ${ampm}`;
+  const hour24 = Math.floor(mins / 60) % 24;
+  const minutes = String(mins % 60).padStart(2, '0');
+  const hour12 = hour24 % 12 || 12;
+  const period = hour24 < 12 ? 'AM' : 'PM';
+
+  return `${hour12}:${minutes} ${period}`;
 }
 
 export function formatDateDisplay(dateStr) {
