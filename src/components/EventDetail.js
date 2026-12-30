@@ -536,10 +536,7 @@ export function renderFinalTimeBanner(activeEvt, slots) {
         </div>
         <div class="flex items-center gap-2">
           ${isCreator ? `
-            <button id="btn-change-final" type="button" class="px-2.5 py-1 bg-surface hover:bg-[#2A2A2A] text-fg border-2 border-black font-black text-[10px] rounded shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] cursor-pointer">
-              Change Time
-            </button>
-            <button id="btn-cancel-final" type="button" class="px-2.5 py-1 bg-danger hover:bg-danger-hover text-black border-2 border-black font-black text-[10px] rounded shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] cursor-pointer">
+            <button id="btn-cancel-final-time" type="button" class="px-2.5 py-1 bg-danger hover:bg-danger-hover text-black border-2 border-black font-black text-[10px] rounded shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] cursor-pointer">
               Cancel Slot
             </button>
           ` : ''}
