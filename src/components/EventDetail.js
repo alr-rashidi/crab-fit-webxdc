@@ -230,13 +230,13 @@ export function renderYourAvailabilityTab(activeEvt, slots, userAvail) {
 
       <!-- User Name Input & Submit Button -->
       <div class="pt-3.5 border-t-2 border-black flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-2 w-full sm:w-auto">
+        <div class="flex items-center gap-2 w-full sm:w-auto min-w-0">
           <label class="text-xs font-black text-fg whitespace-nowrap">Your Name:</label>
           <input 
             id="input-user-name"
             type="text"
             value="${state.identity.name}"
-            class="bg-surface-2 border-2 border-black rounded px-3 py-1.5 text-fg text-xs font-black focus:outline-none focus:ring-2 focus:ring-accent shadow-[2px_2px_0px_0px_#000]"
+            class="bg-surface-2 border-2 border-black rounded px-3 py-1.5 text-fg text-xs font-black focus:outline-none focus:ring-2 focus:ring-accent shadow-[2px_2px_0px_0px_#000] flex-1 min-w-0 sm:w-64 sm:flex-none"
           />
         </div>
         <button 
