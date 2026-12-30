@@ -106,37 +106,29 @@ export function renderCreateEventForm() {
           <div class="space-y-2">
             <!-- Month Header Nav -->
             <div class="flex items-center justify-between px-1">
-              <button id="btn-prev-month" class="w-8 h-8 bg-accent text-black font-black flex items-center justify-center hover:bg-accent-hover border-2 border-black rounded transition cursor-pointer shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000]">
+              <button id="btn-prev-month" class="w-11 h-11 -ml-2 bg-accent text-black font-black text-2xl flex items-center justify-center hover:bg-accent-hover border-2 border-black rounded transition cursor-pointer shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000]">
                 ‹
               </button>
               <h3 class="text-base font-black text-fg">
                 ${monthNames[form.currentMonth]} ${form.currentYear}
               </h3>
-              <button id="btn-next-month" class="w-8 h-8 bg-accent text-black font-black flex items-center justify-center hover:bg-accent-hover border-2 border-black rounded transition cursor-pointer shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000]">
+              <button id="btn-next-month" class="w-11 h-11 -mr-2 bg-accent text-black font-black text-2xl flex items-center justify-center hover:bg-accent-hover border-2 border-black rounded transition cursor-pointer shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000]">
                 ›
               </button>
             </div>
 
             <!-- Calendar Grid Container -->
-            <div class="relative">
+            <div class="flex items-start gap-2">
               <button 
                 id="btn-shift-start-left" 
                 type="button" 
                 title="Shift start day left" 
-                class="absolute -left-3.5 sm:-left-4 top-1.5 z-20 w-6 h-10 rounded-none bg-surface-2 hover:bg-surface-3 text-fg font-black text-sm flex items-center justify-center transition cursor-pointer shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] select-none border-2 border-black"
+                class="shrink-0 w-11 h-11 bg-transparent text-fg font-black text-2xl flex items-center justify-center transition cursor-pointer hover:opacity-70 active:opacity-50 select-none border-0 shadow-none"
               >
                 ‹
               </button>
-              <button 
-                id="btn-shift-start-right" 
-                type="button" 
-                title="Shift start day right" 
-                class="absolute -right-3.5 sm:-right-4 top-1.5 z-20 w-6 h-10 rounded-none bg-surface-2 hover:bg-surface-3 text-fg font-black text-sm flex items-center justify-center transition cursor-pointer shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] select-none border-2 border-black"
-              >
-                ›
-              </button>
 
-              <div class="border-[3px] border-black rounded-lg overflow-hidden bg-surface no-select shadow-[4px_4px_0px_0px_#000]">
+              <div class="flex-1 min-w-0 border-[3px] border-black rounded-lg overflow-hidden bg-surface no-select shadow-[4px_4px_0px_0px_#000]">
                 <div class="grid grid-cols-7 border-b-2 border-black bg-surface-2 text-center text-xs font-black text-fg py-2">
                   ${weekHeaders.map((day) => `<div>${day}</div>`).join('')}
                 </div>
@@ -170,29 +162,30 @@ export function renderCreateEventForm() {
                   }).join('')}
                 </div>
               </div>
+
+              <button 
+                id="btn-shift-start-right" 
+                type="button" 
+                title="Shift start day right" 
+                class="shrink-0 w-11 h-11 bg-transparent text-fg font-black text-2xl flex items-center justify-center transition cursor-pointer hover:opacity-70 active:opacity-50 select-none border-0 shadow-none"
+              >
+                ›
+              </button>
             </div>
           </div>
         ` : `
           <!-- Days of Week Mode -->
-          <div class="relative">
+          <div class="flex items-start gap-2">
             <button 
               id="btn-shift-start-left" 
               type="button" 
               title="Shift start day left" 
-              class="absolute -left-3.5 sm:-left-4 top-2 z-20 w-6 h-10 rounded-none bg-surface-2 hover:bg-surface-3 text-fg font-black text-sm flex items-center justify-center transition cursor-pointer shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] select-none border-2 border-black"
+              class="shrink-0 w-11 h-11 bg-transparent text-fg font-black text-2xl flex items-center justify-center transition cursor-pointer hover:opacity-70 active:opacity-50 select-none border-0 shadow-none"
             >
               ‹
             </button>
-            <button 
-              id="btn-shift-start-right" 
-              type="button" 
-              title="Shift start day right" 
-              class="absolute -right-3.5 sm:-right-4 top-2 z-20 w-6 h-10 rounded-none bg-surface-2 hover:bg-surface-3 text-fg font-black text-sm flex items-center justify-center transition cursor-pointer shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] select-none border-2 border-black"
-            >
-              ›
-            </button>
 
-            <div class="grid grid-cols-7 gap-1.5 border-[3px] border-black rounded p-1.5 bg-surface shadow-[4px_4px_0px_0px_#000]">
+            <div class="flex-1 min-w-0 grid grid-cols-7 gap-1 border-[3px] border-black rounded p-1.5 bg-surface shadow-[4px_4px_0px_0px_#000]">
               ${weekHeaders.map((day) => {
                 const isSelected = form.selectedDays.includes(day);
                 const isTodayDay = day === now.toLocaleDateString('en-US', { weekday: 'short' });
@@ -200,7 +193,7 @@ export function renderCreateEventForm() {
                   <button 
                     data-day="${day}"
                     type="button"
-                    class="btn-day-of-week py-2.5 rounded-none text-xs font-black border-2 border-black transition cursor-pointer text-center shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] ${
+                    class="btn-day-of-week min-h-[44px] py-2.5 px-0 rounded-none text-xs font-black border-2 border-black transition cursor-pointer text-center shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_0px_#000] ${
                       isSelected
                         ? 'bg-accent text-black'
                         : 'bg-surface-2 text-fg-muted hover:bg-surface-3'
@@ -210,6 +203,15 @@ export function renderCreateEventForm() {
                 `;
               }).join('')}
             </div>
+
+            <button 
+              id="btn-shift-start-right" 
+              type="button" 
+              title="Shift start day right" 
+              class="shrink-0 w-11 h-11 bg-transparent text-fg font-black text-2xl flex items-center justify-center transition cursor-pointer hover:opacity-70 active:opacity-50 select-none border-0 shadow-none"
+            >
+              ›
+            </button>
           </div>
         `}
       </div>
@@ -231,7 +233,7 @@ export function renderCreateEventForm() {
              <!-- Left Handle -->
             <div 
               id="slider-handle-start"
-              class="w-5 h-12 bg-accent border-[3px] border-black rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-ew-resize absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center z-10 touch-none"
+              class="w-11 h-12 bg-accent border-[3px] border-black rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-ew-resize absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center z-10 touch-none"
               style="left: ${startPct}%;"
             >
               <div class="text-[9px] text-black font-black tracking-tighter">|||</div>
@@ -243,7 +245,7 @@ export function renderCreateEventForm() {
             <!-- Right Handle -->
             <div 
               id="slider-handle-end"
-              class="w-5 h-12 bg-accent border-[3px] border-black rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-ew-resize absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center z-10 touch-none"
+              class="w-11 h-12 bg-accent border-[3px] border-black rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-ew-resize absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center justify-center z-10 touch-none"
               style="left: ${endPct}%;"
             >
               <div class="text-[9px] text-black font-black tracking-tighter">|||</div>

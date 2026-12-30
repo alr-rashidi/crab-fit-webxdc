@@ -212,7 +212,7 @@ export function renderYourAvailabilityTab(activeEvt, slots, userAvail) {
                         return `
                           <td 
                             data-slot-id="${slotId}"
-                            class="paint-grid-cell w-20 h-8 border border-black cursor-pointer transition text-center text-xs ${cellBg} ${
+                            class="paint-grid-cell w-20 h-11 border border-black cursor-pointer transition text-center text-xs ${cellBg} ${
                               isHourStart ? 'border-t-2 border-t-black' : 'grid-slot-dashed'
                             }"
                           >
@@ -335,7 +335,7 @@ export function renderGroupHeatmapTab(activeEvt, slots) {
                         return `
                           <td 
                             data-heatmap-slot="${slotId}"
-                            class="heatmap-cell w-20 h-8 border border-black cursor-pointer transition text-center text-xs ${cellBg} ${textColor} ${
+                            class="heatmap-cell w-20 h-11 border border-black cursor-pointer transition text-center text-xs ${cellBg} ${textColor} ${
                               isHourStart ? 'border-t-2 border-t-black' : ''
                             }"
                             ${cellStyle ? `style="${cellStyle}"` : ''}
