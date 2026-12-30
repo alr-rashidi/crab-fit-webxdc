@@ -17,6 +17,15 @@ import { renderAppHeader, renderEventsList } from "./components/EventsList.js";
 import { renderCreateEventForm } from "./components/CreateEvent.js";
 import { renderEventView } from "./components/EventDetail.js";
 
+// webxdc.selfName is read-only in some hosts; never let it break UI actions
+function setWebXdcSelfName(name) {
+  try {
+    if (window.webxdc) window.webxdc.selfName = name;
+  } catch (e) {
+    // ignore read-only selfName
+  }
+}
+
 // 12. Modal Detail Popup & Navigation Warnings
 function renderModal() {
   if (state.pendingConfirmFinalSlotId) {
@@ -199,9 +208,7 @@ function revertUnsubmittedAvailability() {
     }
     if (state.baselineIdentityName !== undefined) {
       state.identity.name = state.baselineIdentityName;
-      if (window.webxdc) {
-        window.webxdc.selfName = state.identity.name;
-      }
+      setWebXdcSelfName(state.identity.name);
     }
     savePersistedState();
   }
@@ -730,16 +737,7 @@ function attachEventListeners() {
       const slotId = cell.getAttribute('data-slot-id');
       if (!slotId) return;
 
-      if (!eventAvail[state.identity.addr]) {
-        eventAvail[state.identity.addr] = {
-          userAddr: state.identity.addr,
-          userName: state.identity.name,
-          slots: {},
-          updatedAt: Date.now()
-        };
-      }
-
-      const currentVal = eventAvail[state.identity.addr].slots[slotId] || 'no';
+      const currentVal = eventAvail[state.identity.addr]?.slots?.[slotId] || 'no';
 
       if (isFirstCell) {
         // If clicking/dragging starting on a cell with the same status, toggle to 'no'
@@ -754,6 +752,14 @@ function attachEventListeners() {
 
       if (currentVal !== targetStatus) {
         captureAvailabilityBaseline(activeEvt.id);
+        if (!eventAvail[state.identity.addr]) {
+          eventAvail[state.identity.addr] = {
+            userAddr: state.identity.addr,
+            userName: state.identity.name,
+            slots: {},
+            updatedAt: Date.now()
+          };
+        }
         eventAvail[state.identity.addr].slots[slotId] = targetStatus;
         updateCellDOM(cell, targetStatus);
       }
@@ -819,7 +825,7 @@ function attachEventListeners() {
       nameInput.addEventListener('input', (e) => {
         captureAvailabilityBaseline(activeEvt.id);
         state.identity.name = e.target.value;
-        if (window.webxdc) window.webxdc.selfName = state.identity.name;
+        setWebXdcSelfName(state.identity.name);
       });
     }
 
